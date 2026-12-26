@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Location QR Code Generator</title>
+  <meta name="description" content="Generate scannable location QR codes for wedding invitations and event cards" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Location QR</h1>
+      <p class="subtitle">Scannable directions for your event</p>
+    </header>
+
+    <!-- Step 1: Location Input -->
+    <section class="step card" id="step-location">
+      <h2 class="step-title"><span class="step-num">1</span>Pick the Location</h2>
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="venue-search"
+          placeholder="Venue name, address, or Google Maps link…"
+          autocomplete="off"
+        />
+        <button id="gps-btn" class="btn gps-btn">📍 Use Current GPS</button>
+      </div>
+      <div class="coords" id="coords-display">
+        <span id="lat-display">Lat: 12.971600</span>
+        <span id="lng-display">Lng: 77.594600</span>
+      </div>
+      <p class="hint">Scanning the QR opens turn-by-turn navigation on iOS and Android.</p>
+    </section>
+
+    <!-- Step 2: Map Preview (simulated draggable pin) -->
+    <section class="step card" id="step-map">
+      <h2 class="step-title"><span class="step-num">2</span>Set Exact Pin</h2>
+      <div class="map-container" id="map-container">
+        <div class="map-grid" id="map-grid"></div>
+        <div id="pin" class="pin" role="button" aria-label="Drag pin to set location">📌</div>
+        <div class="pin-hint">Drag pin to exact spot</div>
+        <div class="map-overlay" id="map-overlay"></div>
+      </div>
+      <p class="hint">Use this for tricky entrances or wedding halls that maps miss.</p>
+    </section>
+
+    <!-- Step 3: Customize -->
+    <section class="step card" id="step-customize">
+      <h2 class="step-title"><span class="step-num">3</span>Customize Card</h2>
+
+      <div class="template-selector">
+        <div class="tab-list" role="tablist" aria-label="Card template">
+          <button class="tab active" data-template="classic" role="tab" aria-selected="true">Classic Wedding</button>
+          <button class="tab" data-template="minimalist" role="tab" aria-selected="false">Minimalist</button>
+          <button class="tab" data-template="festive" role="tab" aria-selected="false">Festive</button>
+          <button class="tab" data-template="utility" role="tab" aria-selected="false">Standard Utility</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="title-input">Event / Venue Title</label>
+        <input
+          type="text"
+          id="title-input"
+          placeholder="e.g. Priya &amp; Karthik's Wedding"
+          value="Priya &amp; Karthik's Wedding"
+          maxlength="60"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cta-input">CTA Label (below QR)</label>
+        <input
+          type="text"
+          id="cta-input"
+          placeholder="e.g. Scan for Directions"
+          value="Scan for Directions"
+          maxlength="40"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="color-picker">Accent Color</label>
+        <input type="color" id="color-picker" value="#c5a059" />
+        <p class="hint">High-contrast black-on-white QR kept for reliable scanning.</p>
+      </div>
+    </section>
+
+    <!-- Step 4: Live Preview -->
+    <section class="step card preview-section">
+      <h2 class="step-title"><span class="step-num">4</span>Live Preview</h2>
+      <div class="preview-wrapper">
+        <div id="qr-card" class="qr-card classic">
+          <div class="card-frame"></div>
+          <div class="card-content">
+            <h3 id="preview-title" class="card-title">Priya &amp; Karthik's Wedding</h3>
+            <div id="preview-qr" class="qr-target"></div>
+            <p id="preview-cta" class="card-cta">Scan for Directions</p>
+            <p class="card-subtitle">Tap to open in Google Maps</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom action bar -->
+  <footer class="bottom-bar">
+    <button id="download-btn" class="btn bottom-btn primary">⬇ Download Print-Ready PNG</button>
+    <button id="share-btn" class="btn bottom-btn secondary">📱 Share via WhatsApp / Apps</button>
+  </footer>
+
+  <!-- QR library (pure browser JS, no build step) -->
+  <script src="qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
